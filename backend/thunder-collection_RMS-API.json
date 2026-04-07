@@ -1,0 +1,931 @@
+{
+    "clientName": "Thunder Client",
+    "collectionName": "RMS API - Darshan University",
+    "dateExported": "2026-02-25",
+    "version": "1.1",
+    "folders": [
+        {
+            "_id": "f01",
+            "name": "Auth",
+            "containerId": ""
+        },
+        {
+            "_id": "f02",
+            "name": "Resource Types",
+            "containerId": ""
+        },
+        {
+            "_id": "f03",
+            "name": "Buildings",
+            "containerId": ""
+        },
+        {
+            "_id": "f04",
+            "name": "Resources",
+            "containerId": ""
+        },
+        {
+            "_id": "f05",
+            "name": "Facilities",
+            "containerId": ""
+        },
+        {
+            "_id": "f06",
+            "name": "Storage",
+            "containerId": ""
+        },
+        {
+            "_id": "f07",
+            "name": "Bookings",
+            "containerId": ""
+        },
+        {
+            "_id": "f08",
+            "name": "Approvals",
+            "containerId": ""
+        },
+        {
+            "_id": "f09",
+            "name": "Maintenance",
+            "containerId": ""
+        },
+        {
+            "_id": "f10",
+            "name": "Dashboard",
+            "containerId": ""
+        },
+        {
+            "_id": "f11",
+            "name": "Reports",
+            "containerId": ""
+        }
+    ],
+    "requests": [
+        {
+            "_id": "r001",
+            "colId": "",
+            "containerId": "f01",
+            "name": "Health Check",
+            "url": "http://localhost:5000/api/health",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "body": {
+                "type": "none"
+            }
+        },
+        {
+            "_id": "r002",
+            "colId": "",
+            "containerId": "f01",
+            "name": "Login - Admin",
+            "url": "http://localhost:5000/api/auth/login",
+            "method": "POST",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"email\": \"admin@darshan.ac.in\",\n  \"password\": \"Admin@123\"\n}"
+            }
+        },
+        {
+            "_id": "r003",
+            "colId": "",
+            "containerId": "f01",
+            "name": "Login - Approver",
+            "url": "http://localhost:5000/api/auth/login",
+            "method": "POST",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"email\": \"approver@darshan.ac.in\",\n  \"password\": \"Approver@123\"\n}"
+            }
+        },
+        {
+            "_id": "r004",
+            "colId": "",
+            "containerId": "f01",
+            "name": "Login - User",
+            "url": "http://localhost:5000/api/auth/login",
+            "method": "POST",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"email\": \"user@darshan.ac.in\",\n  \"password\": \"User@123\"\n}"
+            }
+        },
+        {
+            "_id": "r005",
+            "colId": "",
+            "containerId": "f01",
+            "name": "Register New User",
+            "url": "http://localhost:5000/api/auth/register",
+            "method": "POST",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@darshan.ac.in\",\n  \"password\": \"Test@123\",\n  \"role\": \"user\"\n}"
+            }
+        },
+        {
+            "_id": "r006",
+            "colId": "",
+            "containerId": "f01",
+            "name": "GET /auth/me",
+            "url": "http://localhost:5000/api/auth/me",
+            "method": "GET",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "none"
+            }
+        },
+        {
+            "_id": "r010",
+            "colId": "",
+            "containerId": "f02",
+            "name": "GET All Resource Types",
+            "url": "http://localhost:5000/api/resource-types",
+            "method": "GET",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "none"
+            }
+        },
+        {
+            "_id": "r011",
+            "colId": "",
+            "containerId": "f02",
+            "name": "POST Create Resource Type",
+            "url": "http://localhost:5000/api/resource-types",
+            "method": "POST",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"typeName\": \"Seminar Hall\"\n}"
+            }
+        },
+        {
+            "_id": "r012",
+            "colId": "",
+            "containerId": "f02",
+            "name": "PUT Update Resource Type",
+            "url": "http://localhost:5000/api/resource-types/<id>",
+            "method": "PUT",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"typeName\": \"Seminar Hall Updated\"\n}"
+            }
+        },
+        {
+            "_id": "r013",
+            "colId": "",
+            "containerId": "f02",
+            "name": "DELETE Resource Type",
+            "url": "http://localhost:5000/api/resource-types/<id>",
+            "method": "DELETE",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "none"
+            }
+        },
+        {
+            "_id": "r020",
+            "colId": "",
+            "containerId": "f03",
+            "name": "GET All Buildings",
+            "url": "http://localhost:5000/api/buildings",
+            "method": "GET",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "none"
+            }
+        },
+        {
+            "_id": "r021",
+            "colId": "",
+            "containerId": "f03",
+            "name": "POST Create Building",
+            "url": "http://localhost:5000/api/buildings",
+            "method": "POST",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"buildingName\": \"Science Block\",\n  \"buildingNumber\": \"C\",\n  \"totalFloors\": 3\n}"
+            }
+        },
+        {
+            "_id": "r022",
+            "colId": "",
+            "containerId": "f03",
+            "name": "PUT Update Building",
+            "url": "http://localhost:5000/api/buildings/<id>",
+            "method": "PUT",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"buildingName\": \"Science Block Updated\",\n  \"buildingNumber\": \"C\",\n  \"totalFloors\": 4\n}"
+            }
+        },
+        {
+            "_id": "r023",
+            "colId": "",
+            "containerId": "f03",
+            "name": "DELETE Building",
+            "url": "http://localhost:5000/api/buildings/<id>",
+            "method": "DELETE",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "none"
+            }
+        },
+        {
+            "_id": "r030",
+            "colId": "",
+            "containerId": "f04",
+            "name": "GET All Resources",
+            "url": "http://localhost:5000/api/resources",
+            "method": "GET",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "none"
+            }
+        },
+        {
+            "_id": "r031",
+            "colId": "",
+            "containerId": "f04",
+            "name": "POST Create Resource",
+            "url": "http://localhost:5000/api/resources",
+            "method": "POST",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"resourceName\": \"Room 305\",\n  \"resourceType\": \"<resourceTypeId>\",\n  \"building\": \"<buildingId>\",\n  \"capacity\": 40,\n  \"floor\": 3\n}"
+            }
+        },
+        {
+            "_id": "r032",
+            "colId": "",
+            "containerId": "f04",
+            "name": "PUT Update Resource",
+            "url": "http://localhost:5000/api/resources/<id>",
+            "method": "PUT",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"resourceName\": \"Room 305 Updated\",\n  \"resourceType\": \"<resourceTypeId>\",\n  \"building\": \"<buildingId>\",\n  \"capacity\": 50,\n  \"floor\": 3\n}"
+            }
+        },
+        {
+            "_id": "r033",
+            "colId": "",
+            "containerId": "f04",
+            "name": "DELETE Resource",
+            "url": "http://localhost:5000/api/resources/<id>",
+            "method": "DELETE",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "none"
+            }
+        },
+        {
+            "_id": "r040",
+            "colId": "",
+            "containerId": "f05",
+            "name": "GET All Facilities",
+            "url": "http://localhost:5000/api/facilities",
+            "method": "GET",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "none"
+            }
+        },
+        {
+            "_id": "r041",
+            "colId": "",
+            "containerId": "f05",
+            "name": "POST Create Facility",
+            "url": "http://localhost:5000/api/facilities",
+            "method": "POST",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"facilityName\": \"Projector\",\n  \"resource\": \"<resourceId>\",\n  \"details\": \"4K HDR Projector\"\n}"
+            }
+        },
+        {
+            "_id": "r042",
+            "colId": "",
+            "containerId": "f05",
+            "name": "PUT Update Facility",
+            "url": "http://localhost:5000/api/facilities/<id>",
+            "method": "PUT",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"facilityName\": \"Projector Updated\",\n  \"resource\": \"<resourceId>\",\n  \"details\": \"1080p Projector\"\n}"
+            }
+        },
+        {
+            "_id": "r043",
+            "colId": "",
+            "containerId": "f05",
+            "name": "DELETE Facility",
+            "url": "http://localhost:5000/api/facilities/<id>",
+            "method": "DELETE",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "none"
+            }
+        },
+        {
+            "_id": "r050",
+            "colId": "",
+            "containerId": "f06",
+            "name": "GET Cupboards",
+            "url": "http://localhost:5000/api/storage/cupboards",
+            "method": "GET",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "none"
+            }
+        },
+        {
+            "_id": "r051",
+            "colId": "",
+            "containerId": "f06",
+            "name": "POST Create Cupboard",
+            "url": "http://localhost:5000/api/storage/cupboards",
+            "method": "POST",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"cupboardName\": \"Cupboard B\",\n  \"resource\": \"<resourceId>\",\n  \"totalShelves\": 4\n}"
+            }
+        },
+        {
+            "_id": "r052",
+            "colId": "",
+            "containerId": "f06",
+            "name": "GET Shelves",
+            "url": "http://localhost:5000/api/storage/shelves",
+            "method": "GET",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "none"
+            }
+        },
+        {
+            "_id": "r053",
+            "colId": "",
+            "containerId": "f06",
+            "name": "POST Create Shelf",
+            "url": "http://localhost:5000/api/storage/shelves",
+            "method": "POST",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"cupboard\": \"<cupboardId>\",\n  \"shelfNumber\": 3,\n  \"capacity\": 30,\n  \"description\": \"Middle shelf\"\n}"
+            }
+        },
+        {
+            "_id": "r060",
+            "colId": "",
+            "containerId": "f07",
+            "name": "GET Check Availability",
+            "url": "http://localhost:5000/api/bookings/availability",
+            "method": "GET",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                }
+            ],
+            "params": [
+                {
+                    "name": "resource",
+                    "value": "<resourceId>"
+                },
+                {
+                    "name": "startDateTime",
+                    "value": "2026-03-10T09:00:00"
+                },
+                {
+                    "name": "endDateTime",
+                    "value": "2026-03-10T11:00:00"
+                }
+            ],
+            "body": {
+                "type": "none"
+            }
+        },
+        {
+            "_id": "r061",
+            "colId": "",
+            "containerId": "f07",
+            "name": "GET My Bookings",
+            "url": "http://localhost:5000/api/bookings/mine",
+            "method": "GET",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "none"
+            }
+        },
+        {
+            "_id": "r062",
+            "colId": "",
+            "containerId": "f07",
+            "name": "GET All Bookings (Admin)",
+            "url": "http://localhost:5000/api/bookings",
+            "method": "GET",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "none"
+            }
+        },
+        {
+            "_id": "r063",
+            "colId": "",
+            "containerId": "f07",
+            "name": "POST Create Booking",
+            "url": "http://localhost:5000/api/bookings",
+            "method": "POST",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"resource\": \"<resourceId>\",\n  \"startDateTime\": \"2026-03-15T10:00:00\",\n  \"endDateTime\": \"2026-03-15T12:00:00\"\n}"
+            }
+        },
+        {
+            "_id": "r070",
+            "colId": "",
+            "containerId": "f08",
+            "name": "GET Pending Approvals",
+            "url": "http://localhost:5000/api/approvals/pending",
+            "method": "GET",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "none"
+            }
+        },
+        {
+            "_id": "r071",
+            "colId": "",
+            "containerId": "f08",
+            "name": "PATCH Approve Booking",
+            "url": "http://localhost:5000/api/approvals/<bookingId>",
+            "method": "PATCH",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"action\": \"approved\"\n}"
+            }
+        },
+        {
+            "_id": "r072",
+            "colId": "",
+            "containerId": "f08",
+            "name": "PATCH Reject Booking",
+            "url": "http://localhost:5000/api/approvals/<bookingId>",
+            "method": "PATCH",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"action\": \"rejected\"\n}"
+            }
+        },
+        {
+            "_id": "r080",
+            "colId": "",
+            "containerId": "f09",
+            "name": "GET All Maintenance",
+            "url": "http://localhost:5000/api/maintenance",
+            "method": "GET",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "none"
+            }
+        },
+        {
+            "_id": "r081",
+            "colId": "",
+            "containerId": "f09",
+            "name": "POST Create Maintenance",
+            "url": "http://localhost:5000/api/maintenance",
+            "method": "POST",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"resource\": \"<resourceId>\",\n  \"maintenanceType\": \"Deep Cleaning\",\n  \"scheduledDate\": \"2026-04-15\",\n  \"status\": \"pending\",\n  \"notes\": \"Annual cleaning\"\n}"
+            }
+        },
+        {
+            "_id": "r082",
+            "colId": "",
+            "containerId": "f09",
+            "name": "PUT Update Maintenance",
+            "url": "http://localhost:5000/api/maintenance/<id>",
+            "method": "PUT",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"resource\": \"<resourceId>\",\n  \"maintenanceType\": \"Electrical Check\",\n  \"scheduledDate\": \"2026-04-20\",\n  \"status\": \"completed\",\n  \"notes\": \"Done by technician\"\n}"
+            }
+        },
+        {
+            "_id": "r083",
+            "colId": "",
+            "containerId": "f09",
+            "name": "PATCH Update Status Only",
+            "url": "http://localhost:5000/api/maintenance/<id>/status",
+            "method": "PATCH",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"status\": \"completed\",\n  \"notes\": \"Completed on time\"\n}"
+            }
+        },
+        {
+            "_id": "r084",
+            "colId": "",
+            "containerId": "f09",
+            "name": "DELETE Maintenance",
+            "url": "http://localhost:5000/api/maintenance/<id>",
+            "method": "DELETE",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "none"
+            }
+        },
+        {
+            "_id": "r090",
+            "colId": "",
+            "containerId": "f10",
+            "name": "GET Dashboard Stats",
+            "url": "http://localhost:5000/api/dashboard",
+            "method": "GET",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "none"
+            }
+        },
+        {
+            "_id": "r100",
+            "colId": "",
+            "containerId": "f11",
+            "name": "GET Resource-wise Report",
+            "url": "http://localhost:5000/api/reports/resource-wise",
+            "method": "GET",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "none"
+            }
+        },
+        {
+            "_id": "r101",
+            "colId": "",
+            "containerId": "f11",
+            "name": "GET Resource Type Usage",
+            "url": "http://localhost:5000/api/reports/resource-type-usage",
+            "method": "GET",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "none"
+            }
+        },
+        {
+            "_id": "r102",
+            "colId": "",
+            "containerId": "f11",
+            "name": "GET Maintenance History",
+            "url": "http://localhost:5000/api/reports/maintenance-history",
+            "method": "GET",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "none"
+            }
+        },
+        {
+            "_id": "r103",
+            "colId": "",
+            "containerId": "f11",
+            "name": "GET Monthly Summary",
+            "url": "http://localhost:5000/api/reports/monthly-summary",
+            "method": "GET",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer <paste_token_here>"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "none"
+            }
+        }
+    ]
+}
